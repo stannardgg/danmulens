@@ -76,6 +76,8 @@ pnpm-debug.log*
 # ---------- 工具 / 编辑器运行时 ----------
 # VSCode Java 迁移插件生成的遥测与代理钩子
 .github/modernize/
+# WorkBuddy 本地工作区元数据与记忆
+.workbuddy/
 
 # ---------- IDE / 操作系统 ----------
 .DS_Store
