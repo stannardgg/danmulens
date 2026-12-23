@@ -1,0 +1,18 @@
+services:
+  danmulens:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: danmulens/danmulens:latest
+    container_name: danmulens
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TZ=Asia/Shanghai
+      # 以下均为可选，不填也能直接启动并在 Web 界面可视化配置
+      - MAX_CONCURRENT_TASKS=2
+      - DATA_RETENTION_DAYS=30
+      - STORAGE_SOFT_LIMIT_GB=20
+    restart: unless-stopped

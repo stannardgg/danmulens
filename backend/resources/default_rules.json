@@ -1,0 +1,126 @@
+{
+  "builtin_ad_patterns": [
+    "(?i)(?:v|vx|wx|威|微|薇)[\\s\\W_]{0,3}(?:信|心|薪|芯)[\\s\\W_:=：]{0,4}[a-z0-9_\\-]{4,}",
+    "(?i)(?:加|进|搜)[\\s]{0,2}(?:裙|群|q|qq|扣扣|微|vx)[\\s\\W_:=：]{0,3}[a-z0-9]{4,}",
+    "(?i)(?:扣扣|企鹅|qq群|q群)[\\s\\W_:=：]{0,3}\\d{5,12}",
+    "(?i)(?:https?://|www\\.)\\S+",
+    "(?i)[a-z0-9\\-]{3,}\\.(?:com|cn|net|top|xyz|vip|cc|me)/\\S*",
+    "(?:日入|月入|日赚|兼职刷单|躺赚|返利|代充|外挂|稳定出货|免费领课|私聊领|主页领|置顶领|看我简介|看我主页|点击头像|卖课|优惠券|内部券|拼多多助力|砍一刀|博彩|菠菜|网赌)"
+  ],
+  "builtin_low_value_templates": [
+    "第一", "第1", "沙发", "板凳", "前排", "前排打卡", "火钳刘明", "火前留名",
+    "热乎", "热乎的", "新鲜的", "刚刚更新", "刚出炉", "打卡", "签到", "每日打卡",
+    "已三连", "一键三连", "三连了", "白嫖", "下次一定", "来了", "来了来了", "我来了",
+    "报到", "报道", "借楼", "插眼", "马克", "mark", "收藏吃灰", "吃灰", "路过",
+    "围观", "看看", "占座", "占楼", "早", "早上好", "晚上好", "打卡成功", "好耶",
+    "支持", "支持up", "up加油", "催更", "终于更新了", "更新了", "有生之年", "爷青回"
+  ],
+  "builtin_toxic_keywords": [
+    "傻逼", "sb", "脑残", "智障", "弱智", "nmsl", "滚出", "去死", "垃圾up",
+    "死妈", "操你", "草泥马", "cnm", "妈的", "fw", "废物", "杠精滚"
+  ],
+  "builtin_spoiler_keywords": [
+    "剧透", "凶手是", "最后死了", "结局是", "其实是反派", "真凶是", "后面反转"
+  ],
+  "presets": [
+    {
+      "id": "preset_loose",
+      "name": "宽松模式",
+      "description": "仅严格拦截广告引流、恶意谩骂与同人刷屏；保留打卡氛围与玩梗文化，群体复读折叠并保留热度计数。",
+      "is_builtin": true,
+      "rules_json": {
+        "l1_normalize": true,
+        "l1_compress_elongated": true,
+        "l1_trad_to_simp": false,
+        "l2_block_ads": true,
+        "l2_block_low_value": false,
+        "l2_block_invalid_chars": true,
+        "l2_keep_numeric_emotion": true,
+        "l2_block_toxic": true,
+        "l2_block_spoilers": false,
+        "l2_min_length": 1,
+        "l3_same_user_flood": true,
+        "l3_user_window_sec": 10,
+        "l3_user_max_similar": 3,
+        "l3_user_similarity": 0.8,
+        "l3_group_fold": true,
+        "l3_group_window_sec": 15,
+        "l3_group_similarity": 0.85,
+        "l3_drop_pure_emotion_clusters": false,
+        "l4_block_gibberish": false,
+        "l4_info_density_filter": false,
+        "l4_min_info_score": 0.2,
+        "l4_llm_denoise": false,
+        "custom_blacklist_regex": [],
+        "custom_blacklist_words": [],
+        "custom_whitelist_words": []
+      }
+    },
+    {
+      "id": "preset_standard",
+      "name": "标准模式（推荐）",
+      "description": "兼顾去噪与热度：拦截广告、打卡灌水与同人刷屏，群体复读按 15 秒时间窗折叠保留计数，拦截无意义乱码。",
+      "is_builtin": true,
+      "rules_json": {
+        "l1_normalize": true,
+        "l1_compress_elongated": true,
+        "l1_trad_to_simp": true,
+        "l2_block_ads": true,
+        "l2_block_low_value": true,
+        "l2_block_invalid_chars": true,
+        "l2_keep_numeric_emotion": false,
+        "l2_block_toxic": true,
+        "l2_block_spoilers": false,
+        "l2_min_length": 2,
+        "l3_same_user_flood": true,
+        "l3_user_window_sec": 10,
+        "l3_user_max_similar": 3,
+        "l3_user_similarity": 0.8,
+        "l3_group_fold": true,
+        "l3_group_window_sec": 15,
+        "l3_group_similarity": 0.82,
+        "l3_drop_pure_emotion_clusters": false,
+        "l4_block_gibberish": true,
+        "l4_info_density_filter": false,
+        "l4_min_info_score": 0.32,
+        "l4_llm_denoise": false,
+        "custom_blacklist_regex": [],
+        "custom_blacklist_words": [],
+        "custom_whitelist_words": []
+      }
+    },
+    {
+      "id": "preset_strict",
+      "name": "严格模式",
+      "description": "适合干货教程与专业科普：启用全部四级过滤，折叠并过滤纯情绪复读，按信息密度提取观点、科普与勘误弹幕。",
+      "is_builtin": true,
+      "rules_json": {
+        "l1_normalize": true,
+        "l1_compress_elongated": true,
+        "l1_trad_to_simp": true,
+        "l2_block_ads": true,
+        "l2_block_low_value": true,
+        "l2_block_invalid_chars": true,
+        "l2_keep_numeric_emotion": false,
+        "l2_block_toxic": true,
+        "l2_block_spoilers": false,
+        "l2_min_length": 4,
+        "l3_same_user_flood": true,
+        "l3_user_window_sec": 10,
+        "l3_user_max_similar": 2,
+        "l3_user_similarity": 0.75,
+        "l3_group_fold": true,
+        "l3_group_window_sec": 15,
+        "l3_group_similarity": 0.8,
+        "l3_drop_pure_emotion_clusters": true,
+        "l4_block_gibberish": true,
+        "l4_info_density_filter": true,
+        "l4_min_info_score": 0.48,
+        "l4_llm_denoise": false,
+        "custom_blacklist_regex": [],
+        "custom_blacklist_words": [],
+        "custom_whitelist_words": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# 统一使用 LF 换行，避免 Windows 协作时出现整文件差异
+* text=auto eol=lf
+
+# Shell 脚本保持 LF 且标记为可执行
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Windows 脚本保持 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制文件不做文本转换与差异对比
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.db binary
+*.sqlite binary
+*.mp4 binary
+*.mkv binary
+*.webm binary
+*.mp3 binary
+*.m4a binary
+*.wav binary
+
+# 让 GitHub 正确识别文档与锁文件为 diff 友好类型
+*.md text
+backend/pyproject.toml text
+frontend/package-lock.json text

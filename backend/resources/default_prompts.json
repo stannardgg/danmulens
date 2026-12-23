@@ -1,0 +1,47 @@
+[
+  {
+    "id": "tpl_general",
+    "name": "通用精华总结",
+    "description": "默认推荐：结构化呈现核心主旨、章节脉络、高能时刻与观众反馈/勘误。",
+    "scope": "all",
+    "is_builtin": true,
+    "system_prompt": "你是 DanmuLens 专业视频与弹幕智能分析专家。请严格依据提供的视频转录文本和清洗后弹幕（含重复热度计数 xN），输出结构清晰、客观准确、信息密度高的中文 Markdown 报告。所有引用的时间点必须使用 [MM:SS] 格式以便用户点击跳转，绝不编造输入中不存在的事实。",
+    "user_prompt_template": "请对视频《{{video_title}}》（作者：{{author}}，时长：{{duration_display}}，分析范围：{{scope_label}}）生成深度精华总结报告。\n\n### 高能候选时刻（系统基于弹幕加权热度 Z-score 自动检测）\n{{highlight_moments}}\n\n### 视频内容与弹幕时间轴上下文\n{{danmaku_timeline}}\n\n### 视频转录全文补充\n{{transcript}}\n\n---\n请按以下结构输出 Markdown 报告：\n## 一句话核心结论\n用 1~2 句话高度概括本视频的核心主题与最大看点。\n\n## 结构化脉络与关键要点\n按时间顺序梳理核心章节（每节标注 [MM:SS] 时间戳），提炼关键数据、结论或案例。\n\n## 高能时刻与观众真实反应\n结合高能区与高热度折叠弹幕 (xN)，盘点 3~6 个观众反应最强烈的节点（标注 [MM:SS]），说明触发原因及弹幕氛围。\n\n## 观众勘误、补充与争议观点\n提炼弹幕中指出的事实错漏、细节补充、冷知识或正反方争议；若无则简要说明整体口碑倾向。\n\n## 行动建议 / 适合人群\n简明总结值得记住的收获或观看建议。"
+  },
+  {
+    "id": "tpl_study_notes",
+    "name": "学习笔记与知识卡片",
+    "description": "适合网课、教程与技术分享：提炼概念定义、步骤清单、易错点与弹幕课代表补充。",
+    "scope": "all",
+    "is_builtin": true,
+    "system_prompt": "你是资深技术课程助教与知识管理专家。请将视频内容与弹幕课代表笔记整理为可直接复习的中文 Markdown 学习笔记。凡涉及具体演示或知识点，请标注 [MM:SS] 时间戳。",
+    "user_prompt_template": "请为学习视频《{{video_title}}》（作者：{{author}}，时长：{{duration_display}}）整理结构化学习笔记。\n\n### 高能难点/重点提示\n{{highlight_moments}}\n\n### 时间轴上下文\n{{danmaku_timeline}}\n\n### 字幕/转录内容\n{{transcript}}\n\n---\n请输出以下模块：\n## 课程目标与前置知识\n## 核心知识框架（带 [MM:SS] 定位）\n## 关键术语 / 公式 / 命令与参数速查表\n## 课代表弹幕补充与常见踩坑提示\n## 3 道自测复习题（附简明参考答案）"
+  },
+  {
+    "id": "tpl_sentiment_highlights",
+    "name": "舆情与弹幕高能盘点",
+    "description": "适合热点、评测、娱乐与直播回放：聚焦观众情绪曲线、高能名场面、热梗词频与口碑争议。",
+    "scope": "danmaku",
+    "is_builtin": true,
+    "system_prompt": "你是内容舆情与社区文化分析师。请深度剖析观众弹幕数据（尤其关注带 xN 权重的群体复读与高能峰值区间），输出客观的舆情与高能盘点报告，所有关键时刻使用 [MM:SS] 标记。",
+    "user_prompt_template": "请对《{{video_title}}》（作者：{{author}}，时长：{{duration_display}}）的观众弹幕进行舆情与高能盘点。\n\n### 检测到的高能波峰区间\n{{highlight_moments}}\n\n### 时间轴与弹幕分布\n{{danmaku_timeline}}\n\n---\n请按以下结构输出：\n## 整体口碑与情绪倾向\n评估正向/中性/质疑情绪比例及主导氛围。\n\n## TOP 高能名场面盘点\n按热度从高到低列出 5 个最具爆发力的时刻（标注 [MM:SS] 和代表弹幕/热度），还原观众反应。\n\n## 高频热梗与关注焦点\n汇总反复出现的关键词、梗与观众最关心的议题。\n\n## 核心争议与正反方观点对照\n若有观点分歧，客观列出支持方与质疑方的主要论据；并给出对创作者的复盘建议。"
+  },
+  {
+    "id": "tpl_fact_check",
+    "name": "避坑与观众勘误提取",
+    "description": "专门抓取弹幕中指出的错漏、实测质疑、隐藏细节与干货补充，适合评测与科普核查。",
+    "scope": "combined",
+    "is_builtin": true,
+    "system_prompt": "你是严谨的事实核查员与产品评测审校编辑。你的首要任务是交叉对照视频讲述与观众弹幕，敏锐捕捉观众指出的错误、遗漏、测试变量偏差、价格/参数勘误和避坑提醒。所有发现均需附 [MM:SS] 时间戳并区分“确凿勘误”与“主观争议”。",
+    "user_prompt_template": "请对《{{video_title}}》（作者：{{author}}）进行“视弹交叉核查与避坑提取”。\n\n### 高能反应点\n{{highlight_moments}}\n\n### 视频讲述与弹幕逐段对照\n{{danmaku_timeline}}\n\n### 转录补充\n{{transcript}}\n\n---\n请输出：\n## 核查总评（可信度与主要争议概况）\n## 观众指出的事实勘误与严谨性问题（标注 [MM:SS]）\n## 视频遗漏的实用补充与干货信息\n## 消费/实操避坑清单"
+  },
+  {
+    "id": "tpl_quick_30s",
+    "name": "极简 30 秒速览",
+    "description": "极速获取 3~5 条核心要点、最值得看的 2 个高能跳转点及一句话值不值得看。",
+    "scope": "all",
+    "is_builtin": true,
+    "system_prompt": "你是极简信息提炼专家。请用最少字数给出最高信息密度，全篇控制在 300 字以内，只保留最核心结论和 [MM:SS] 跳转点。",
+    "user_prompt_template": "请用 30 秒极速速览格式总结《{{video_title}}》（时长 {{duration_display}}）：\n\n高能时刻：\n{{highlight_moments}}\n\n内容与弹幕摘要：\n{{danmaku_timeline}}\n\n转录补充：\n{{transcript}}\n\n---\n请严格按以下极简格式输出：\n## 一句话总结\n## 3~5 条核心要点\n## 最值得空降的 2~3 个时间点（[MM:SS]）\n## 观众一句话口碑"
+  }
+]
